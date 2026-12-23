@@ -9,9 +9,9 @@ status: active
 order: 6
 kind: research
 themes: [hai]
-badges: ["In progress"]
-fullTitle: "SuperConductor: Towards Playful Human-AI Music Co-creation"
-venue: In progress
+badges: ["AAAI 2027 CLIP Workshop"]
+fullTitle: "SuperConductor: Exploring Playful, Interactive, and Collaborative Human-AI Music Co-creativity"
+venue: AAAI 2027 CLIP Workshop
 cover: /projects/superconductor/cover.webp
 thumb: /projects/superconductor/cover.webp
 abstract: "SuperConductor is a human–AI music co-creation system in which you steer an AI music generator with your hands and body, shaping its instrumentation, dynamics, tempo, density and tension as if conducting a group of AI players. Tableau Vivant, a webcam study, turns objects on a desk into players that the hands wake, conduct and silence. Next, the MagicBaton becomes the conductor's instrument, to study how a performer decides when the AI should follow and when it should improvise."

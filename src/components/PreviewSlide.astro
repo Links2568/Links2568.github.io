@@ -1,6 +1,6 @@
 ---
 /* A slide in the homepage preview panel: media on top, paper-style caption below. */
-import { SITE } from "../consts";
+import Authors from "./Authors.astro";
 import { themeLabel } from "../lib/themes";
 
 interface Props {
@@ -23,11 +23,6 @@ interface Props {
   protectedPage?: boolean;
 }
 const p = Astro.props;
-const authors = (p.authors ?? "")
-  .split(",")
-  .map((a) => a.trim())
-  .filter(Boolean)
-  .map((a) => ({ name: a, me: a.replace(/\*/g, "").trim() === SITE.title }));
 const isReview = (b: string) => /review/i.test(b);
 const isAward = (b: string) => /\b(award|place|winner)\b/i.test(b);
 ---
@@ -65,14 +60,9 @@ const isAward = (b: string) => /\b(award|place|winner)\b/i.test(b);
     {/* the typographic card already shows the title */}
     {(p.thumb || p.redacted) && <span class="slide-title">{p.subtitle ? `${p.title}: ${p.subtitle}` : p.title}</span>}
     {
-      authors.length > 0 ? (
+      p.authors ? (
         <span class="slide-authors">
-          {authors.map((a, i) => (
-            <>
-              {a.me ? <strong>{a.name}</strong> : a.name}
-              {i < authors.length - 1 && ", "}
-            </>
-          ))}
+          <Authors authors={p.authors} />
         </span>
       ) : (
         p.role && <span class="slide-authors">{p.role}</span>

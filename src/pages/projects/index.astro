@@ -23,7 +23,7 @@ const others = all.filter((p) => p.data.kind !== "research");
       <h1 class="page-title">Projects</h1>
       <ThemeFilter />
     </div>
-    <p class="note">* equal contribution</p>
+    <p class="note">* Equal contributors are listed in randomized order on page load.</p>
     <div class="figs">
       {research.map((p, i) => <ResearchFigure project={p} eager={i < 2} />)}
     </div>

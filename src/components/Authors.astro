@@ -1,0 +1,20 @@
+---
+/* Author line: "A*, B*, C". The site owner is bolded. Equal contributors (*) sit in
+   marked slots that cyber.js shuffles on page load; the HTML keeps the paper's order. */
+import { SITE } from "../consts";
+
+interface Props {
+  authors?: string;
+}
+const list = (Astro.props.authors ?? "")
+  .split(",")
+  .map((a) => a.trim())
+  .filter(Boolean)
+  .map((a) => ({
+    name: a,
+    me: a.replace(/\*/g, "").trim() === SITE.title,
+    equal: a.includes("*"),
+  }));
+---
+
+<span data-authors>{list.map((a, i) => (<><span data-equal={a.equal ? "" : undefined}>{a.me ? <strong>{a.name}</strong> : a.name}</span>{i < list.length - 1 && ", "}</>))}</span>

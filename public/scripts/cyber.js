@@ -21,6 +21,25 @@
     });
   }
 
+  /* ---------- equal contributors (*), shuffled on every page load ---------- */
+  function initAuthors() {
+    document.querySelectorAll("[data-authors]").forEach(function (line) {
+      var slots = Array.prototype.slice.call(line.querySelectorAll("[data-equal]"));
+      var names = slots.map(function (s) {
+        return s.innerHTML;
+      });
+      for (var i = names.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = names[i];
+        names[i] = names[j];
+        names[j] = t;
+      }
+      slots.forEach(function (s, k) {
+        s.innerHTML = names[k];
+      });
+    });
+  }
+
   /* ---------- copy buttons ---------- */
   function flash(btn, text) {
     var original = btn.textContent;
@@ -143,6 +162,7 @@
 
   function init() {
     initTheme();
+    initAuthors();
     initCopy();
     initHoverLoops();
     initThemeFilter();

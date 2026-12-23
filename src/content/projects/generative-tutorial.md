@@ -9,7 +9,7 @@ status: active
 order: 1
 kind: research
 themes: [context, hai]
-badges: ["arXiv preprint", "CHI 2027 under review"]
+badges: ["Accepted to CHI 2027", "arXiv preprint"]
 bibtex: |
   @misc{wu2026generative,
     title         = {Generative Tutorial: Towards Live Contextualized Visual Instructions for Physical Tasks},
@@ -21,7 +21,7 @@ bibtex: |
     url           = {https://arxiv.org/abs/2609.24955}
   }
 fullTitle: "Generative Tutorial: Towards Live Contextualized Visual Instructions for Physical Tasks"
-venue: Preprint 2026 · CHI 2027 (under review)
+venue: Accepted to ACM CHI 2027
 authors: "Muzhe Wu*, Zuchen Li*, Xu Wang, Anhong Guo"
 thumb: /projects/generative-tutorial/paper-cover.webp
 abstract: "Visual instructions for physical tasks are typically authored in one context and followed in another, requiring users to translate demonstrated tools, materials, and spatial relationships into their own environment. We introduce Generative Tutorial, a conceptual framework for live visual instruction that depicts intended outcomes and actions within the user's environment and task flow. A formative evaluation of state-of-the-art image and video generation identifies failures and potential benefits across 15 physical tasks. Drawing on these findings, we build an augmented-reality prototype system that proactively generates goal images and demonstration videos using observed workspace context and predicted visual outcomes of preceding actions. A 24-participant lab study found higher task performance quality, greater perceived workspace correspondence, and shorter step-confirmation intervals with the system than with pre-authored guidance."

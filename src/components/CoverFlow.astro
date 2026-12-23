@@ -7,8 +7,8 @@
    that shows its thickness as it turns; its screen shows the figure above
    an iPod-style now-playing band with the title. Spring-driven by
    public/scripts/home.js; the data-pos styles are the no-JS layout. */
+import Authors from "./Authors.astro";
 import type { CollectionEntry } from "astro:content";
-import { SITE } from "../consts";
 import { themeLabel } from "../lib/themes";
 
 interface Props {
@@ -16,12 +16,6 @@ interface Props {
 }
 const { projects } = Astro.props;
 
-const authorsOf = (s?: string) =>
-  (s ?? "")
-    .split(",")
-    .map((a) => a.trim())
-    .filter(Boolean)
-    .map((a) => ({ name: a, me: a.replace(/\*/g, "").trim() === SITE.title }));
 const subtitleOf = (title: string, full?: string) =>
   full?.startsWith(`${title}:`) ? full.slice(title.length + 1).trim() : full;
 const isReview = (b: string) => /review/i.test(b);
@@ -109,7 +103,6 @@ const posOf = (i: number) => {
     {
       projects.map((p, i) => {
         const d = p.data;
-        const authors = authorsOf(d.authors);
         const href = `/projects/${p.id}/`;
         const subtitle = d.protected ? undefined : subtitleOf(d.title, d.fullTitle);
         return (
@@ -124,18 +117,13 @@ const posOf = (i: number) => {
                 </span>
               )}
             </p>
-            {/* the title is shown on the device's screen; this copy is for assistive tech */}
-            <h3 class="cf-title visually-hidden">
+            {/* the device's screen shows the short name; this is the paper's full title */}
+            <h3 class="cf-title">
               <a href={href}>{subtitle ? `${d.title}: ${subtitle}` : d.title}</a>
             </h3>
-            {authors.length > 0 ? (
+            {d.authors ? (
               <p class="cf-authors">
-                {authors.map((a, j) => (
-                  <>
-                    {a.me ? <strong>{a.name}</strong> : a.name}
-                    {j < authors.length - 1 && ", "}
-                  </>
-                ))}
+                <Authors authors={d.authors} />
               </p>
             ) : (
               d.role && <p class="cf-authors">{d.role}</p>
