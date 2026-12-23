@@ -9,13 +9,16 @@ status: active
 order: 3
 kind: research
 themes: [hai]
-badges: ["arXiv preprint coming soon"]
+badges: ["arXiv preprint"]
 fullTitle: "VeilLens: Explainable and Granular Analysis and Protection Against Visual Privacy Risks Beyond Visible Appearance"
-venue: arXiv preprint coming soon
+venue: Preprint 2026
+authors: "Weihao Jin*, Zuchen Li*, Ke Sun"
 cover: /projects/veillens/loop.webp
 thumb: /projects/veillens/loop.webp
 abstract: "Today's vision-language models combine weak, everyday clues in a photo — a work badge, a shop sign, a street bollard, the people you are with — into who you are, where you are, and who you are with. VeilLens turns these hidden inferences into evidence you can inspect and edit: it explains what could be inferred, grounds each clue in the image, removes the clues you select, and re-attacks the result to check what still gets through."
-links: []
+links:
+  - { label: arXiv, url: "https://arxiv.org/abs/2611.40506" }
+  - { label: PDF, url: "https://arxiv.org/pdf/2611.40506" }
 hero:
   src: /projects/veillens/loop.mp4
   poster: /projects/veillens/loop.webp

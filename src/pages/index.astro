@@ -14,9 +14,9 @@ const others = all.filter((p) => p.data.kind !== "research");
 
 const sections = [
   { id: "about", label: "About" },
+  { id: "news", label: "News" },
   { id: "research", label: "Research" },
   { id: "projects", label: "Projects" },
-  { id: "news", label: "News" },
   { id: "experience", label: "Experience" },
   { id: "honors", label: "Honors" },
   { id: "beyond", label: "Beyond research" },
@@ -98,21 +98,23 @@ const sections = [
         <p class="intro-text">I'm applying to PhD programs in HCI and mobile AI for Fall 2027.</p>
       </section>
 
-      <section class="cf-section" id="research">
-        <div class="stage-head">
-          <h2>Research</h2>
-          <p class="note">* Equal contributors are listed in randomized order on page load.</p>
-        </div>
-        <CoverFlow projects={research} />
-      </section>
-
-      <section class="index-group shelf-section" id="projects">
-        <ProjectShelf projects={others} />
-      </section>
-
-      <section class="block" id="news">
+      <section class="news-panel" id="news">
         <h2>News</h2>
         <dl class="timeline news">
+          <dt>Dec 2026</dt>
+          <dd>
+            <a href="/projects/generative-tutorial/">Generative Tutorial</a> and
+            <a href="/projects/respiraframe/">RespiraFrame</a> are accepted to ACM CHI 2027.
+          </dd>
+          <dt>Dec 2026</dt>
+          <dd>
+            <a href="/projects/superconductor/">SuperConductor</a> will appear at the AAAI 2027 CLIP Workshop.
+          </dd>
+          <dt>Nov 2026</dt>
+          <dd>
+            <a href="/projects/veillens/">VeilLens</a> is out on
+            <a href="https://arxiv.org/abs/2611.40506" rel="noopener">arXiv</a>.
+          </dd>
           <dt>Oct 2026</dt>
           <dd>
             Traveled to Austin, TX to present <a href="/projects/moiredeform/">MoiréDeform</a> at ACM MobiCom 2026,
@@ -124,18 +126,35 @@ const sections = [
             <a href="/projects/guqin/">Strokes of Sonic Tradition</a>, a guqin and AI project I work on with
             Prof. Herman Dong, received $343K from Schmidt Sciences' Humanities and AI Virtual Institute.
           </dd>
-          <dt>Sep 2026</dt>
-          <dd>
-            <a href="/projects/generative-tutorial/">Generative Tutorial</a> is out on
-            <a href="https://arxiv.org/abs/2609.24955" rel="noopener">arXiv</a>.
-          </dd>
-          <dt>2026</dt>
-          <dd>Received the UROP Summer Engineering Fellowship at the University of Michigan.</dd>
-          <dt>Sep 2025</dt>
-          <dd>Joined the Human Centered Computing Lab at the University of Michigan.</dd>
-          <dt>Jun 2025</dt>
-          <dd>Spent the summer at Waseda University in Tokyo, studying postwar Japanese literature and history.</dd>
         </dl>
+        <details class="news-more">
+          <summary>Earlier news</summary>
+          <dl class="timeline news">
+            <dt>Sep 2026</dt>
+            <dd>
+              <a href="/projects/generative-tutorial/">Generative Tutorial</a> is out on
+              <a href="https://arxiv.org/abs/2609.24955" rel="noopener">arXiv</a>.
+            </dd>
+            <dt>2026</dt>
+            <dd>Received the UROP Summer Engineering Fellowship at the University of Michigan.</dd>
+            <dt>Sep 2025</dt>
+            <dd>Joined the Human Centered Computing Lab at the University of Michigan.</dd>
+            <dt>Jun 2025</dt>
+            <dd>Spent the summer at Waseda University in Tokyo, studying postwar Japanese literature and history.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="cf-section" id="research">
+        <div class="stage-head">
+          <h2>Research</h2>
+          <p class="note">* Equal contributors are listed in randomized order on page load.</p>
+        </div>
+        <CoverFlow projects={research} />
+      </section>
+
+      <section class="index-group shelf-section" id="projects">
+        <ProjectShelf projects={others} />
       </section>
 
       <section class="block" id="experience">

@@ -422,6 +422,50 @@ a:hover {
 }
 
 /* research heading row */
+/* News: its own panel between the bio and the research, older items folded */
+.news-panel {
+  margin-top: 2.6rem;
+  padding: 1.5rem 1.7rem 1.3rem;
+  background: var(--bg-soft);
+  border-radius: 16px;
+}
+
+.news-panel h2 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.news-panel .timeline {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: 1.4rem;
+}
+
+.news-more summary {
+  width: fit-content;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.news-more summary:hover {
+  color: var(--ink);
+}
+
+.news-more[open] summary {
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .news-panel {
+    padding: 1.2rem 1.1rem 1.1rem;
+  }
+
+  .news-panel .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .cf-section {
   margin-top: 3.2rem;
 }
